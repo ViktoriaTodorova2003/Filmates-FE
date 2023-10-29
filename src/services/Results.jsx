@@ -8,6 +8,7 @@ import {getAllMovies} from "../ApiConnections/SearchBarApi.jsx";
 
 const Results = ({ searchInput }) => {
 
+
     const [movies, setMovies] = useState([]);
 
     useEffect(() => {

@@ -1,42 +1,76 @@
 import styles from "./css/AddMovie.module.css";
 import PropTypes from "prop-types";
+import { useState } from 'react';
 
 
 const AddMovie = ( props ) => {
+    const [movieDetails, setMovieDetails] = useState({
+        title: '',
+        genre: '',
+        actors: [],
+        hashtags: []
+    });
+
+    const handleTitleChange = (event) => {
+        //setMovieDetails({title: event.target.value});
+        setMovieDetails({ ...movieDetails, title: event.target.value });
+    }
+
+    const handleGenreChange = (event) => {
+        //setMovieDetails({title: event.target.value});
+        setMovieDetails({ ...movieDetails, genre: event.target.value });
+    }
 
     const handleActorSubmit = (event) => {
-        let newActors = props.actors;
+        //let newActors = props.actors;
         //let a = null;
         if (event.key === 'Enter') {
             let element = document.getElementById("actorName");
-            props.setActors([...newActors, element.value]);
+            //props.setActors([...newActors, element.value]);
+            props.setActors([...props.actors, element.value]);
             element.value = "";
+            //setMovieDetails({ ...movieDetails, actors: event.target.value });
         }
     }
 
     const handleHashtagSubmit = (event) => {
-        let newHashtags = props.hashtags;
+        //let newHashtags = props.hashtags;
         if(event.key === "Enter") {
             let element = document.getElementById("hashtag");
-            props.setHashtags([...newHashtags, element.value]);
+            //props.setHashtags([...newHashtags, element.value]);
+            props.setHashtags([...props.hashtags, element.value]);
             element.value = "";
+            //setMovieDetails({ ...movieDetails, hashtags: event.target.value });
         }
+    }
+
+    const saveMovie = (event) => {
+        event.preventDefault();
+        let newMovie = {
+            title: movieDetails.title,
+            genre: movieDetails.genre,
+            actors: movieDetails.actors,
+            hashtags: movieDetails.hashtags,
+        };
+        console.log('movie: ' + JSON.stringify(newMovie));
     }
 
     return (
         <form className={styles.addMovieForm}>
             <input className={styles.formfield} type="text"
                    placeholder="Movie title"
-                   /*value={newMovieTitle}*/
+                   value={movieDetails.title}
+                   onChange={handleTitleChange}
             />
-            <select id={styles.dropdown} className={styles.formfield}>
-                <option value="" disabled hidden>Genre</option>
+
+            <select id={styles.dropdown} className={styles.formfield}
+                    value={movieDetails.genre}
+                    onChange={handleGenreChange}>
+                <option value="default" hidden>Genre</option>
                 <option value="option1">Option 1</option>
                 <option value="option2">Option 2</option>
                 <option value="option3">Option 3</option>
             </select>
-
-
 
             {props.actors.map( (t) => (
                 <input  key={t}
@@ -70,6 +104,7 @@ const AddMovie = ( props ) => {
 
             <button className={styles.submitbutton}
                     type="submit"
+                    onClick={saveMovie}
             >Add Movie</button>
 
         </form>
