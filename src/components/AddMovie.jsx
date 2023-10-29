@@ -2,8 +2,10 @@ import styles from "./css/AddMovie.module.css";
 import PropTypes from "prop-types";
 import { useState } from 'react';
 
+let allActors =[];
 
 const AddMovie = ( props ) => {
+
     const [movieDetails, setMovieDetails] = useState({
         title: '',
         genre: '',
@@ -22,14 +24,16 @@ const AddMovie = ( props ) => {
     }
 
     const handleActorSubmit = (event) => {
-        //let newActors = props.actors;
+        let newActors = props.actors;
         //let a = null;
         if (event.key === 'Enter') {
+            allActors.push(event.target.value);
             let element = document.getElementById("actorName");
-            //props.setActors([...newActors, element.value]);
-            props.setActors([...props.actors, element.value]);
+            props.setActors([...newActors, element.value]);
+            setMovieDetails({ ...movieDetails, actors: allActors });
+            //props.setActors([...props.actors, element.value]);
             element.value = "";
-            //setMovieDetails({ ...movieDetails, actors: event.target.value });
+
         }
     }
 
@@ -73,7 +77,8 @@ const AddMovie = ( props ) => {
             </select>
 
             {props.actors.map( (t) => (
-                <input  key={t}
+                <input  
+                        key={t}
                         className={styles.formfield}
                         type="text"
                         placeholder="Add actor"
