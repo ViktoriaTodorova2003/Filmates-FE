@@ -1,6 +1,7 @@
 import styles from "./css/AddMovie.module.css";
 import PropTypes from "prop-types";
 import { useState } from 'react';
+import {CreateMovie} from "../ApiConnections/CreateMovieApi.jsx";
 
 let allActors = [];
 let allHashtags = [];
@@ -60,6 +61,8 @@ const AddMovie = ( props ) => {
             hashtags: movieDetails.hashtags,
         };
         console.log('movie: ' + JSON.stringify(newMovie));
+
+        CreateMovie(newMovie);
     }
 
     return (
@@ -74,9 +77,9 @@ const AddMovie = ( props ) => {
                     value={movieDetails.genre}
                     onChange={handleGenreChange}>
                 <option value="default" hidden>Genre</option>
-                <option value="option1">Action</option>
-                <option value="option2">Drama</option>
-                <option value="option3">Adventure</option>
+                <option value="ACTION">Action</option>
+                <option value="DRAMA">Drama</option>
+                <option value="ADVENTURE">Adventure</option>
             </select>
 
             {props.actors.map( (t) => (
