@@ -2,7 +2,8 @@ import styles from "./css/AddMovie.module.css";
 import PropTypes from "prop-types";
 import { useState } from 'react';
 
-let allActors =[];
+let allActors = [];
+let allHashtags = [];
 
 const AddMovie = ( props ) => {
 
@@ -38,13 +39,15 @@ const AddMovie = ( props ) => {
     }
 
     const handleHashtagSubmit = (event) => {
-        //let newHashtags = props.hashtags;
+        let newHashtags = props.hashtags;
         if(event.key === "Enter") {
+            allHashtags.push(event.target.value);
             let element = document.getElementById("hashtag");
-            //props.setHashtags([...newHashtags, element.value]);
-            props.setHashtags([...props.hashtags, element.value]);
+            props.setHashtags([...newHashtags, element.value]);
+            setMovieDetails({ ...movieDetails, hashtags: allHashtags });
+            //props.setHashtags([...props.hashtags, element.value]);
             element.value = "";
-            //setMovieDetails({ ...movieDetails, hashtags: event.target.value });
+
         }
     }
 
@@ -71,13 +74,13 @@ const AddMovie = ( props ) => {
                     value={movieDetails.genre}
                     onChange={handleGenreChange}>
                 <option value="default" hidden>Genre</option>
-                <option value="option1">Option 1</option>
-                <option value="option2">Option 2</option>
-                <option value="option3">Option 3</option>
+                <option value="option1">Action</option>
+                <option value="option2">Drama</option>
+                <option value="option3">Adventure</option>
             </select>
 
             {props.actors.map( (t) => (
-                <input  
+                <input
                         key={t}
                         className={styles.formfield}
                         type="text"
