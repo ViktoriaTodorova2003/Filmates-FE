@@ -21,9 +21,9 @@ const Results = ({ searchInput }) => {
                         console.error("No movies found.");
                     }
                 })
-                .catch((error) => {
+                /*.catch((error) => {
                     console.error("Error fetching movies:", error);
-                });
+                });*/
         } else {
             setMovies([]);
         }

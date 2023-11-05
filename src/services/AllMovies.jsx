@@ -12,9 +12,9 @@ const SearchMoviesResult = () => {
        getAllMovies()
            .then((response) => {
            setMovies(response)
-           .catch((error) => {
+           /*.catch((error) => {
                    console.error("Error fetching movies:", error);
-               });
+               });*/
        })
     }, []);
 

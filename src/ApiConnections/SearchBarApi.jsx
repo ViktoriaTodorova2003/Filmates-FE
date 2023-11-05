@@ -6,12 +6,11 @@ export async function getAllMovies({searchInput}){
     //const fullURL = baseURL + "/search?input=" +searchInput;
     const fullURL = `${baseURL}/search?input=${searchInput}`;
 
-    try {
-        const response = await axios.get(fullURL);
-        return response.data; // Return the data from within the try block
-    } catch (error) {
-        throw new Error("Something went wrong!");
-    }
+    const response = await axios.get(fullURL);
+    return response.data; // Return the data from within the try block
+
+    //throw new Error("Something went wrong!");
+
 
 }
 
