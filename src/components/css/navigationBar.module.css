@@ -11,7 +11,7 @@
 .navbarbuttons{
     display: grid;
     place-items: center;
-    grid-template-columns: 15% 56% 5% 5% 5% 5% 5% 4%
+    grid-template-columns: 15% 53% 5% 5% 5% 5% 5% 5% 2%
 }
 
 .griditem{

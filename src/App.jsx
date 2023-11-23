@@ -11,6 +11,7 @@ import HelloWorld from "./components/HelloWorld.jsx";
 import {BrowserRouter as Router, Route, Link, Routes} from "react-router-dom";
 //import AddMovie from "./components/AddMovie.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
+import Login from "./pages/Login.jsx";
 
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
                         <p className={styles.buttons}>Friends</p>
                         <p className={styles.buttons}>Settings</p>
                         <Link to="/addmovie" className={styles.buttons}>Sign Out</Link>
+                        <Link to="/login" className={styles.buttons}>Log In</Link>
                     </div>
                 </header>
 
@@ -34,6 +36,7 @@ function App() {
                     <Route path="/helloworld" element={<HelloWorld />} />
                     <Route path="/allmovies" element={<SuggestionsAndSearch />} />
                     <Route path="/addmovie" element={<AddMovieForm />} />
+                    <Route path="/login" element={<Login />} />
                 </Routes>
 
             </Router>

@@ -1,4 +1,4 @@
-import AddMovie from "./AddMovie.jsx";
+import AddMovie from "../pages/AddMovie.jsx";
 import {useState} from "react";
 
 const AddMovieForm = () => {

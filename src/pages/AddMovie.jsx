@@ -1,4 +1,4 @@
-import styles from "./css/AddMovie.module.css";
+import styles from "../components/css/AddMovie.module.css";
 import PropTypes from "prop-types";
 import { useState } from 'react';
 import {CreateMovie} from "../ApiConnections/CreateMovieApi.jsx";

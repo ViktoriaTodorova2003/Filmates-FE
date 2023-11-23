@@ -1,4 +1,4 @@
-import logoImage from '/logoAndNameCropped.png';
+import logoImage from 'public/logoAndNameCropped.png';
 import './css/navigationBar.module.css';
 import styles from './css/navigationBar.module.css';
 const NavigationBar = () => {
@@ -12,6 +12,7 @@ const NavigationBar = () => {
                 <p className={styles.buttons}>Friends</p>
                 <p className={styles.buttons}>Settings</p>
                 <p className={styles.buttons}>Sign Out</p>
+                <p className={styles.buttons}>Log In</p>
             </div>
         </header>
     );
