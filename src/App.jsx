@@ -42,7 +42,7 @@ function App() {
                         <Link to="/allmovies" className={styles.buttons}>My List</Link>
                         <p className={styles.buttons}>Friends</p>
                         <p className={styles.buttons}>Settings</p>
-                        <Link to="/addmovie" className={styles.buttons}>Sign Out</Link>
+                        <Link to="/addmovie" className={styles.buttons}>Add Movie</Link>
                         <Link to="/login" className={styles.buttons}>Log In</Link>
                     </div>
                 </header>
