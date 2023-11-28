@@ -12,6 +12,7 @@ import {BrowserRouter as Router, Route, Link, Routes} from "react-router-dom";
 //import AddMovie from "./components/AddMovie.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
 import Login from "./pages/Login.jsx";
+import SignUp from "./pages/SignUp.jsx";
 
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
                     <Route path="/allmovies" element={<SuggestionsAndSearch />} />
                     <Route path="/addmovie" element={<AddMovieForm />} />
                     <Route path="/login" element={<Login />} />
+                    <Route path="/signup" element={<SignUp />} />
                 </Routes>
 
             </Router>

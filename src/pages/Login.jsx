@@ -17,7 +17,7 @@ const Login = () => {
                     <button id={styles.signInButton}
                            type="submit">Sign In</button>
                 </form>
-                <p>No account? Sign up <a href="/addmovie">here</a>!</p>
+                <p>No account? Sign up <a href="/signup">here</a>!</p>
             </div>
         </div>
     )

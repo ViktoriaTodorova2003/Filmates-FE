@@ -1,0 +1,31 @@
+
+#signupBox{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    height: 26rem;
+    width: 25rem;
+    border-radius: 0.5rem;
+}
+
+.signupForm{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 1rem;
+    text-align: left;
+}
+
+.credentialSignup{
+    width: 20rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    border: 0;
+    box-shadow: 0 0 8px #d1d1d1;
+}
+
+#signupButton{
+    width: 20.3rem;
+    background-color: #e8d19d;
+    box-shadow: 0 0 8px #d1d1d1;
+}
