@@ -13,9 +13,23 @@ import {BrowserRouter as Router, Route, Link, Routes} from "react-router-dom";
 import AddMovieForm from "./components/AddMovieForm.jsx";
 import Login from "./pages/Login.jsx";
 import SignUp from "./pages/SignUp.jsx";
+//import TokenManager from "./ApiConnections/TokenManager.jsx";
+import AuthAPI from "./ApiConnections/AuthApi.jsx";
 
 
 function App() {
+
+    //const [claims, setClaims] = useState(TokenManager.getClaims());
+
+    const handleLogin = (username, password) => {
+        //window.alert(username, password);
+        AuthAPI.login(username, password)
+            .catch(() => alert("Login failed!"))
+            //.then(claims => setClaims(claims))
+            //.then(getStudentDetails)
+            .catch(error => console.error(error));
+    }
+
     return (
         <div>
            {/* <NavigationBar/>*/}
@@ -37,7 +51,7 @@ function App() {
                     <Route path="/helloworld" element={<HelloWorld />} />
                     <Route path="/allmovies" element={<SuggestionsAndSearch />} />
                     <Route path="/addmovie" element={<AddMovieForm />} />
-                    <Route path="/login" element={<Login />} />
+                    <Route path="/login" element={<Login onLogin={handleLogin}/>} />
                     <Route path="/signup" element={<SignUp />} />
                 </Routes>
 

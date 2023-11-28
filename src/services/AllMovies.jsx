@@ -6,7 +6,10 @@ import {getAllMovies} from "../ApiConnections/AllMoviesApi.jsx";
 //const baseURL = "http://localhost:8080/movie";
 
 const SearchMoviesResult = () => {
-    const [movies, setMovies] = useState([]);
+    const allMovies = {
+        allMovieResponses: []
+    }
+    const [movies, setMovies] = useState(allMovies);
 
     useEffect(() => {
        getAllMovies()
@@ -20,7 +23,8 @@ const SearchMoviesResult = () => {
 
     return (
         <div>
-            {movies.map((movie) => (
+            {
+                movies["allMovieResponses"].map((movie) => (
                 <p key={movie.id}>
                     <p className={styles.movies}>{movie.title} (genre: {movie.genre}; actors: {movie.actors.join(', ')})</p>
                 </p>
