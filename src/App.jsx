@@ -15,6 +15,7 @@ import Login from "./pages/Login.jsx";
 import SignUp from "./pages/SignUp.jsx";
 //import TokenManager from "./ApiConnections/TokenManager.jsx";
 import AuthAPI from "./ApiConnections/AuthApi.jsx";
+import {useState} from "react";
 
 
 function App() {
@@ -29,6 +30,9 @@ function App() {
             //.then(getStudentDetails)
             .catch(error => console.error(error));
     }
+
+   //const [loggedIn, setLoggedIn] = useState(false);
+
 
     return (
         <div>
