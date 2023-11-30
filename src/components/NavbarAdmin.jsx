@@ -1,4 +1,4 @@
-import styles from "./css/navigationBar.module.css";
+import styles from "./css/navigationBarAdmin.module.css";
 import logoImage from "../../public/logoAndNameCropped.png";
 import {Link} from "react-router-dom";
 

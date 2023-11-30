@@ -17,7 +17,9 @@ import TokenManager from "./ApiConnections/TokenManager.jsx";
 import AuthAPI from "./ApiConnections/AuthApi.jsx";
 import NavbarAdmin from "./components/NavbarAdmin.jsx";
 import { useState} from "react";
-import NavbarAllButtons from "./components/NavbarAllButtons.jsx";
+//import NavbarAllButtons from "./components/NavbarAllButtons.jsx";
+import NavbarClient from "./components/NavbarClient.jsx";
+import NavbarLoggedOut from "./components/NavbarLoggedOut.jsx";
 
 
 function App() {
@@ -42,7 +44,8 @@ function App() {
             <Router>
                 <header className={styles.navbar}>
                     {claims !== undefined && claims?.roles?.includes('ADMIN') && <NavbarAdmin />}
-                    {claims !== undefined && claims?.roles?.includes('CLIENT') && <NavbarAllButtons />}
+                    {claims !== undefined && claims?.roles?.includes('CLIENT') && <NavbarClient />}
+                    {claims === undefined && <NavbarLoggedOut />}
                 </header>
 
                 <Routes>

@@ -1,0 +1,32 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* background-color: #48008c; */
+    background-color: #31005e;
+    height: 4rem;
+}
+
+.navbarbuttons{
+    display: grid;
+    margin-top: 0.5rem;
+    place-items: center;
+    grid-template-columns: 15% 64% 5% 7% 5%
+}
+
+.griditem{
+    grid-row: 1 / 2;
+}
+
+.buttons{
+    color: white;
+}
+
+#logo{
+    display: block;
+    height: 2.5rem;
+}
+
+
+
