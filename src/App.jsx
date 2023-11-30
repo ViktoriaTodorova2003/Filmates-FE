@@ -43,8 +43,8 @@ function App() {
         <div>
             <Router>
                 <header className={styles.navbar}>
-                    {claims !== undefined && claims?.roles?.includes('ADMIN') && <NavbarAdmin />}
-                    {claims !== undefined && claims?.roles?.includes('CLIENT') && <NavbarClient />}
+                    {claims !== undefined && claims?.roles?.includes('ADMIN') && <NavbarAdmin  setClaims={setClaims} />}
+                    {claims !== undefined && claims?.roles?.includes('CLIENT') && <NavbarClient  setClaims={setClaims} />}
                     {claims === undefined && <NavbarLoggedOut />}
                 </header>
 
