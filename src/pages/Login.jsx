@@ -1,5 +1,6 @@
 import styles from "./css/login.module.css";
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 
 const Login = (props) => {
 
@@ -9,6 +10,7 @@ const Login = (props) => {
     const handleSubmit = (event) => {
         event.preventDefault();
         props.onLogin(username, password);
+
     }
     return (
         <div id={styles.logInBox}>
@@ -35,5 +37,7 @@ const Login = (props) => {
         </div>
     )
 }
-
+Login.propTypes = {
+    onLogin: PropTypes.func.isRequired, // Assuming onLogin is a required function prop
+};
 export default Login;
