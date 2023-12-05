@@ -17,6 +17,7 @@ import NavbarAdmin from "./components/NavbarAdmin.jsx";
 import { useState} from "react";
 import NavbarClient from "./components/NavbarClient.jsx";
 import NavbarLoggedOut from "./components/NavbarLoggedOut.jsx";
+import MyProfile from "./pages/MyProfile.jsx";
 
 
 function App() {
@@ -52,6 +53,7 @@ function App() {
                     <Route path="/helloworld" element={<HelloWorld />} />
                     <Route path="/allmovies" element={<SuggestionsAndSearch />} />
                     <Route path="/addmovie" element={<AddMovieForm />} />
+                    <Route path="/myprofile" element={<MyProfile />} />
                     <Route path="/login" element={<Login onLogin={handleLogin}/>} />
                     <Route path="/signup" element={<SignUp />} />
                 </Routes>

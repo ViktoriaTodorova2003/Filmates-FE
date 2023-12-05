@@ -16,6 +16,7 @@ const NavbarClient = () => {
         <div></div>
         <Link to="/helloworld" className={styles.buttons}>Home</Link>
         <Link to="/allmovies" className={styles.buttons}>My List</Link>
+        <Link to="/myprofile" className={styles.buttons}>My Profile</Link>
         <Link to="/login" onClick={handleLogout} className={styles.buttons}>Log Out</Link>
     </div>
     );

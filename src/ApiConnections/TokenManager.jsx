@@ -17,7 +17,13 @@ const TokenManager = {
     clear: () => {
         sessionStorage.removeItem("accessToken");
         sessionStorage.removeItem("claims");
-    }
+    },
+
+    getUserId: () => {
+        const claims = TokenManager.getClaims();
+        return claims ? claims.userId : null;
+    },
+
 }
 
 export default TokenManager;
