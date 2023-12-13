@@ -7,7 +7,6 @@ const baseURL = "http://localhost:8080/user";
 
 export const getUserApi = () => {
 
-
     const userId = TokenManager.getUserId();
     const userIdURL = userId ? `${baseURL}/${userId}` : baseURL;
     return axios.get(userIdURL, {headers: { Authorization: `Bearer ${TokenManager.getAccessToken()}` }})

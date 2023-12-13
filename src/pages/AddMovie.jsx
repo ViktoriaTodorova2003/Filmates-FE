@@ -26,9 +26,10 @@ const AddMovie = ( props ) => {
     }
 
     const handleActorSubmit = (event) => {
-        let newActors = props.actors;
+        //let newActors = props.actors;
         //let a = null;
         if (event.key === 'Enter') {
+            let newActors = props.actors;
             allActors.push(event.target.value);
             let element = document.getElementById("actorName");
             props.setActors([...newActors, element.value]);
@@ -40,8 +41,9 @@ const AddMovie = ( props ) => {
     }
 
     const handleHashtagSubmit = (event) => {
-        let newHashtags = props.hashtags;
+        //let newHashtags = props.hashtags;
         if(event.key === "Enter") {
+            let newHashtags = props.hashtags;
             allHashtags.push(event.target.value);
             let element = document.getElementById("hashtag");
             props.setHashtags([...newHashtags, element.value]);
@@ -52,21 +54,41 @@ const AddMovie = ( props ) => {
         }
     }
 
-    const saveMovie = (event) => {
+    const saveMovie = async (event) => {
         event.preventDefault();
-        let newMovie = {
-            title: movieDetails.title,
-            genre: movieDetails.genre,
-            actors: movieDetails.actors,
-            hashtags: movieDetails.hashtags,
-        };
-        console.log('movie: ' + JSON.stringify(newMovie));
+        if(event.key !== "Enter") {
+            let actr = [];
+            movieDetails.actors.forEach((movieName) => {
+                actr.push({name: movieName})
+            })
 
-        CreateMovie(newMovie);
+            let hshtgs = [];
+            movieDetails.hashtags.forEach((movieName) => {
+                hshtgs.push({name: movieName})
+            })
+
+            let newMovie = {
+                title: movieDetails.title,
+                genre: movieDetails.genre,
+                actors: actr,
+                hashtags: hshtgs
+            };
+            console.log('movie: ' + JSON.stringify(newMovie));
+
+            //CreateMovie(newMovie);
+            try {
+                const response = await CreateMovie(newMovie);
+                // Handle successful response if needed
+                console.log('Movie created:', response.data);
+            } catch (error) {
+                // Handle error
+                console.error('Error creating movie:', error.message);
+            }
+        }
     }
 
     return (
-        <form className={styles.addMovieForm}>
+        <form className={styles.addMovieForm} onSubmit={saveMovie}>
             <input className={styles.formfield} type="text"
                    placeholder="Movie title"
                    value={movieDetails.title}
@@ -115,7 +137,7 @@ const AddMovie = ( props ) => {
 
             <button className={styles.submitbutton}
                     type="submit"
-                    onClick={saveMovie}
+                    //onClick={saveMovie}
             >Add Movie</button>
 
         </form>

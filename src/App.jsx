@@ -18,6 +18,7 @@ import { useState} from "react";
 import NavbarClient from "./components/NavbarClient.jsx";
 import NavbarLoggedOut from "./components/NavbarLoggedOut.jsx";
 import MyProfile from "./pages/MyProfile.jsx";
+import ViewUsers from "./pages/ViewUsers.jsx";
 
 
 function App() {
@@ -35,7 +36,6 @@ function App() {
             //.then(getStudentDetails)
             .catch(error => console.error(error));
 
-
         //if (claims?.roles?.includes('STUDENT')
     }
 
@@ -47,13 +47,13 @@ function App() {
                     {claims !== undefined && claims?.roles?.includes('CLIENT') && <NavbarClient  setClaims={setClaims} />}
                     {claims === undefined && <NavbarLoggedOut />}
                 </header>
-
                 <Routes>
                     <Route path="/" element={<Login onLogin={handleLogin}/>} />
                     <Route path="/helloworld" element={<HelloWorld />} />
                     <Route path="/allmovies" element={<SuggestionsAndSearch />} />
                     <Route path="/addmovie" element={<AddMovieForm />} />
                     <Route path="/myprofile" element={<MyProfile />} />
+                    <Route path="/viewusers" element={<ViewUsers />} />
                     <Route path="/login" element={<Login onLogin={handleLogin}/>} />
                     <Route path="/signup" element={<SignUp />} />
                 </Routes>

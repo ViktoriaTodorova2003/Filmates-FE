@@ -48,10 +48,12 @@
 
 #usernameField {
     pointer-events: none;
+    color: #888888;
 }
 
 #passwordField {
     pointer-events: none;
+    color: #888888;
 }
 
 #editButton {
