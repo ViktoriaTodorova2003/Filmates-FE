@@ -6,16 +6,17 @@ import { useState, useEffect } from "react";
 //const baseURL = "http://localhost:8080/movie/search?input=";
 import {getAllMovies} from "../ApiConnections/SearchBarApi.jsx";
 
-const Results = ({ searchInput }) => {
 
+const Results = ({ searchInput }) => {
 
     const [movies, setMovies] = useState([]);
 
     useEffect(() => {
         if (searchInput !== "") {
+            console.log("Your search is: ", searchInput)
             getAllMovies({ searchInput })
                 .then((data) => {
-                    if (data && data.length > 0) {
+                    if (data && data.allMovieResponses.length > 0) {
                         setMovies(data);
                     } else {
                         console.error("No movies found.");
@@ -31,7 +32,7 @@ const Results = ({ searchInput }) => {
 
     return (
         <div>
-            {movies.map((movie) => (
+            {movies.allMovieResponses?.map((movie) => (
                 <div key={movie.id}>
                     <p className={styles.resulttitles}>{movie.title}</p>
                 </div>

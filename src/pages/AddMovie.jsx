@@ -29,6 +29,7 @@ const AddMovie = ( props ) => {
         //let newActors = props.actors;
         //let a = null;
         if (event.key === 'Enter') {
+            event.preventDefault();
             let newActors = props.actors;
             allActors.push(event.target.value);
             let element = document.getElementById("actorName");
@@ -43,6 +44,7 @@ const AddMovie = ( props ) => {
     const handleHashtagSubmit = (event) => {
         //let newHashtags = props.hashtags;
         if(event.key === "Enter") {
+            event.preventDefault();
             let newHashtags = props.hashtags;
             allHashtags.push(event.target.value);
             let element = document.getElementById("hashtag");
