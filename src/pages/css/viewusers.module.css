@@ -1,0 +1,31 @@
+.userPanelWrapper {
+    display: grid;
+    grid-gap: 1rem;
+}
+
+.userPanel {
+    display: grid;
+    grid-template-columns: 4fr 1.7fr;
+    grid-gap: 1rem; /* Adjust as needed */
+    width: 30rem;
+    height: 3rem;
+    text-align: left;
+    background-color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 8px #d1d1d1;
+    align-items: center;
+}
+
+/*.userInfo {
+    grid-column: 1 / span 1; !* Ensure user info stays in the first column *!
+}*/
+
+.userPanelButton{
+    height: 2.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+    background-color: #ebe8e8;
+}
+
+
