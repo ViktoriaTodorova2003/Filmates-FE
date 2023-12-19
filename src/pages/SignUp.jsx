@@ -6,13 +6,17 @@ const SignUp = () => {
     return (
         <div id={styles.signupBox}>
             <div>
-                <h2>Please, input the username and password</h2>
+                <h2>Please, input a username, name and a password</h2>
                 <form className={styles.signupForm}>
-                    <label>Username:</label>
+                    <label className={styles.credentialLabel}>Username:</label>
                     <input className={styles.credentialSignup}
                            type="text"
                         /*placeholder="Username"*//>
-                    <label>Password:</label>
+                    <label className={styles.credentialLabel}>Name:</label>
+                    <input className={styles.credentialSignup}
+                           type="text"
+                        /*placeholder="Username"*//>
+                    <label className={styles.credentialLabel}>Password:</label>
                     <input className={styles.credentialSignup}
                            type="text"
                         /*placeholder="Password"*//>

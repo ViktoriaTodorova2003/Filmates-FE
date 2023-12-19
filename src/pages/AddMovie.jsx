@@ -80,6 +80,11 @@ const AddMovie = ( props ) => {
             //CreateMovie(newMovie);
             try {
                 const response = await CreateMovie(newMovie);
+                const newMessage = {
+                    message: `A new Movie has been released. Check out ${movieDetails.title}`
+                };
+                // eslint-disable-next-line react/prop-types
+                props.sendNotification(newMessage);
                 // Handle successful response if needed
                 console.log('Movie created:', response.data);
             } catch (error) {
