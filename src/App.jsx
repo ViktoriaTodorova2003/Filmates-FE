@@ -17,9 +17,9 @@ import NavbarLoggedOut from "./components/NavbarLoggedOut.jsx";
 import MyProfile from "./pages/MyProfile.jsx";
 import ViewUsers from "./pages/ViewUsers.jsx";
 
-
+/*
 import { Client } from '@stomp/stompjs';
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from 'uuid';*/
 /*import ChatMessagesPlaceholder from './components/ChatMessagesPlaceHolder';
 import SendMessagePlaceholder from './components/SendMessagePlaceholder';*/
 
@@ -30,11 +30,11 @@ function App() {
     const [claims, setClaims] = useState(TokenManager.getClaims());
     //const [role, setRole] = useState(null);
 
-    const [stompClient, setStompClient] = useState();
+    //const [stompClient, setStompClient] = useState();
     //const [username, setUsername] = useState();
-    const [messagesReceived, setMessagesReceived] = useState([]);
+    //const [messagesReceived, setMessagesReceived] = useState([]);
 
-    const setupStompClient = (username) => {
+    /*const setupStompClient = (username) => {
         // stomp client over websockets
         const stompClient = new Client({
             brokerURL: 'ws://localhost:8080/ws',
@@ -77,14 +77,14 @@ function App() {
     const onMessageReceived = (data) => {
         const message = JSON.parse(data.body);
         setMessagesReceived(messagesReceived => [...messagesReceived, message]);
-    };
+    };*/
 
     const handleLogin = async (username, password) => {
         try {
             const claims = await AuthAPI.login(username, password);
             setClaims(claims);
             //setUsername(username);
-            await setupStompClient(username);
+            //await setupStompClient(username);
             window.location = "/helloworld";
         } catch (error) {
             console.error("Login failed:", error);
@@ -116,13 +116,13 @@ function App() {
                 </header>
                 <Routes>
                     <Route path="/" element={<Login onLogin={handleLogin}/>} />
-                    <Route path="/helloworld" element={<HelloWorld messagesReceived={messagesReceived}/>} />
+                    <Route path="/helloworld" element={<HelloWorld/>} />
                     <Route path="/allmovies" element={<SuggestionsAndSearch />} />
-                    <Route path="/addmovie" element={<AddMovieForm sendNotification={sendNotification} />} />
+                    <Route path="/addmovie" element={<AddMovieForm />} />
                     <Route path="/myprofile" element={<MyProfile />} />
                     <Route path="/viewusers" element={<ViewUsers />} />
                     <Route path="/login" element={<Login onLogin={handleLogin}/>} />
-                    <Route path="/signup" element={<SignUp />} />
+                    <Route path="/signup" element={<SignUp onLogin={handleLogin}/>} />
                 </Routes>
 
             </Router>
