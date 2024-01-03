@@ -1,0 +1,24 @@
+
+
+.mainBox{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    width: 60rem;
+    height: 23rem;
+    background-color: white;
+    border-radius: 0.8rem;
+    border: 0;
+    box-shadow: 0 0 8px #d1d1d1;
+}
+
+.textSide{
+    padding-left: 2rem;
+    padding-right: 2rem;
+    text-align: left;
+}
+
+#helloImage{
+    height: 23rem;
+    border-radius: 0 0.8rem 0.8rem 0;
+}
+
