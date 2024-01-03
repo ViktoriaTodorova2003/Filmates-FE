@@ -16,6 +16,7 @@ import NavbarClient from "./components/NavbarClient.jsx";
 import NavbarLoggedOut from "./components/NavbarLoggedOut.jsx";
 import MyProfile from "./pages/MyProfile.jsx";
 import ViewUsers from "./pages/ViewUsers.jsx";
+import Popular from "./pages/Popular.jsx";
 
 /*
 import { Client } from '@stomp/stompjs';
@@ -121,6 +122,7 @@ function App() {
                     <Route path="/addmovie" element={<AddMovieForm />} />
                     <Route path="/myprofile" element={<MyProfile />} />
                     <Route path="/viewusers" element={<ViewUsers />} />
+                    <Route path="/popular" element={<Popular />} />
                     <Route path="/login" element={<Login onLogin={handleLogin}/>} />
                     <Route path="/signup" element={<SignUp onLogin={handleLogin}/>} />
                 </Routes>

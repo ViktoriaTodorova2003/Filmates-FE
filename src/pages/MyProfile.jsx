@@ -19,8 +19,11 @@ const MyProfile = () => {
 
     const handleChanges = (event) => {
         event.preventDefault();
+        console.log("start");
+        console.log("new user name is: ", name);
         //setName(event.target.value);
         editUser(name).then(r => r.data);
+        console.log("finish");
     }
 
     return (

@@ -1,0 +1,33 @@
+
+.fullWrapper{
+    text-align: left;
+    position: fixed;
+    top: 6rem;
+    left: 5rem;
+}
+
+.actorsBox{
+    width: 20rem;
+    height: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 0.5rem;
+    border: 0;
+    box-shadow: 0 0 8px #d1d1d1;
+}
+
+.moviesBox{
+    width: 45rem;
+    height: 3rem;
+    display: flex;
+    padding-left: 1rem;
+    justify-content: left;
+    align-items: center;
+    background-color: white;
+    border-radius: 0.5rem;
+    border: 0;
+    box-shadow: 0 0 8px #d1d1d1;
+    margin-bottom: 1rem;
+}
