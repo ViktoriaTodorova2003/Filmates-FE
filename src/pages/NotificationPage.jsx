@@ -1,43 +1,47 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Client } from '@stomp/stompjs';
-import { v4 as uuidv4 } from 'uuid';
+//import { v4 as uuidv4 } from 'uuid';
 import ChatMessagesPlaceholder from '../components/ChatMessagesPlaceHolder';
-import SendMessagePlaceholder from '../components/SendMessagePlaceholder';
-import UsernamePlaceholder from '../components/UsernamePlaceholder';
+//import SendMessagePlaceholder from '../components/SendMessagePlaceholder';
+//import UsernamePlaceholder from '../components/UsernamePlaceholder';
 
-function NotificationPage(props) {
+function NotificationPage() {
     const [stompClient, setStompClient] = useState();
-    const [username, setUsername] = useState();
+    //const [username, setUsername] = useState();
     const [messagesReceived, setMessagesReceived] = useState([]);
 
-    const setupStompClient = () => {
-        // stomp client over websockets
-        const stompClient = new Client({
-            brokerURL: 'ws://localhost:8080/ws',
-            reconnectDelay: 5000,
-            heartbeatIncoming: 4000,
-            heartbeatOutgoing: 4000
-        });
-
-        stompClient.onConnect = () => {
-            // subscribe to the backend public topic
-            stompClient.subscribe('/topic/publicmessages', (data) => {
-                console.log(data);
-                onMessageReceived(data);
+    useEffect(() => {
+        const setupStompClient = () => {
+            const client = new Client({
+                brokerURL: 'ws://localhost:8080/ws',
+                reconnectDelay: 5000,
+                heartbeatIncoming: 4000,
+                heartbeatOutgoing: 4000
             });
 
-            // subscribe to the backend "private" topic
-            //stompClient.subscribe(`/user/${username}/queue/inboxmessages`, (data) => {
-                //onMessageReceived(data);
-            //});
+            client.onConnect = () => {
+                client.subscribe('/topic/publicmessages', (data) => {
+                    onMessageReceived(data);
+                });
+            };
+
+            client.activate();
+            setStompClient(client);
+
+            return () => {
+                // Cleanup function
+                client.deactivate();
+                setStompClient(null);
+            };
         };
 
-        // initiate client
-        stompClient.activate();
+        const cleanupAndSetupStompClient = setupStompClient();
 
-        // maintain the client for sending and receiving
-        setStompClient(stompClient);
-    };
+        // Cleanup function for unmounting
+        return () => {
+            cleanupAndSetupStompClient();
+        };
+    }, []);
 
     // send the data using Stomp
     /*const sendMessage = (newMessage) => {
@@ -56,10 +60,9 @@ function NotificationPage(props) {
         setMessagesReceived(messagesReceived => [...messagesReceived, message]);
     };
 
-    useEffect(() => {
-        //onUsernameInformed(props.username)
+    /*useEffect(() => {
         setupStompClient();
-    }, []);
+    }, []);*/
 
 
     return (

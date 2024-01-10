@@ -1,6 +1,6 @@
 import styles from "../components/css/AddMovie.module.css";
 import PropTypes from "prop-types";
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import {CreateMovie} from "../ApiConnections/CreateMovieApi.jsx";
 import {Client} from "@stomp/stompjs";
 import { v4 as uuidv4 } from 'uuid';
@@ -64,25 +64,26 @@ const AddMovie = ( props ) => {
     }
 
     const sendNotification = () => {
-        // stomp client over websockets
-        const stompClient = new Client({
-            brokerURL: 'ws://localhost:8080/ws',
-            reconnectDelay: 5000,
-            heartbeatIncoming: 4000,
-            heartbeatOutgoing: 4000
-        });
+        if (!stompClient) {
+            // Initialize Stomp client only if not already initialized
+            const client = new Client({
+                brokerURL: 'ws://localhost:8080/ws',
+                reconnectDelay: 5000,
+                heartbeatIncoming: 4000,
+                heartbeatOutgoing: 4000
+            });
 
-        stompClient.onConnect = () => {
-            const payload = { 'id': uuidv4(), 'from': "steve", 'to':"everyone", 'text': "buku moment" };
-            stompClient.publish({ 'destination': '/topic/publicmessages', body: JSON.stringify(payload) });
-            alert("sending...");
-        };
+            client.onConnect = () => {
+                alert("Connection established");
+            };
 
-        // initiate client
-        stompClient.activate();
+            client.activate();
+            setStompClient(client);
+        }
 
-        // maintain the client for sending and receiving
-        setStompClient(stompClient);
+        // Send notification
+        const payload = { 'id': uuidv4(), 'from': "Announcement!", 'text': `A new movie has been released! Check out ${movieDetails.title}` };
+        stompClient.publish({ 'destination': '/topic/publicmessages', body: JSON.stringify(payload) });
     };
 
     const saveMovie = async (event) => {
@@ -124,6 +125,15 @@ const AddMovie = ( props ) => {
             }
         }
     }
+
+    /*useEffect(() => {
+        return () => {
+            if (stompClient) {
+                stompClient.deactivate();
+            }
+        };
+    }, [stompClient]);*/
+
 
     return (
         <div>
