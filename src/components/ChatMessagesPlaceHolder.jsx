@@ -11,8 +11,8 @@ const ChatMessagesPlaceholder = (props) => {
         <>
             <h2>Messages:</h2>
             {props.messagesReceived
-                .filter(message => message.from !== props.username)
-                .map(message => <MessageReceived key={message.id} from={message.from} direct={message.to === props.username} text={message.text} />)}
+                .filter(message => message.from !== "bob")
+                .map(message => <MessageReceived key={message.id} from={message.from} direct={message.to === "def not bob"} text={message.text} />)}
         </>
     );
 }

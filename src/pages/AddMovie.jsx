@@ -2,11 +2,15 @@ import styles from "../components/css/AddMovie.module.css";
 import PropTypes from "prop-types";
 import { useState } from 'react';
 import {CreateMovie} from "../ApiConnections/CreateMovieApi.jsx";
+import {Client} from "@stomp/stompjs";
+import { v4 as uuidv4 } from 'uuid';
+//import SendMessagePlaceholder from "../components/SendMessagePlaceholder.jsx";
 
 let allActors = [];
 let allHashtags = [];
 
 const AddMovie = ( props ) => {
+    const [stompClient, setStompClient] = useState();
 
     const [movieDetails, setMovieDetails] = useState({
         title: '',
@@ -14,10 +18,13 @@ const AddMovie = ( props ) => {
         actors: [],
         hashtags: []
     });
+    const[notificationText, setNotificationText] = useState('')
 
     const handleTitleChange = (event) => {
         //setMovieDetails({title: event.target.value});
+        const newTitle = event.target.value;
         setMovieDetails({ ...movieDetails, title: event.target.value });
+        setNotificationText(`New movie has been released: ${newTitle}`);
     }
 
     const handleGenreChange = (event) => {
@@ -56,6 +63,28 @@ const AddMovie = ( props ) => {
         }
     }
 
+    const sendNotification = () => {
+        // stomp client over websockets
+        const stompClient = new Client({
+            brokerURL: 'ws://localhost:8080/ws',
+            reconnectDelay: 5000,
+            heartbeatIncoming: 4000,
+            heartbeatOutgoing: 4000
+        });
+
+        stompClient.onConnect = () => {
+            const payload = { 'id': uuidv4(), 'from': "steve", 'to':"everyone", 'text': "buku moment" };
+            stompClient.publish({ 'destination': '/topic/publicmessages', body: JSON.stringify(payload) });
+            alert("sending...");
+        };
+
+        // initiate client
+        stompClient.activate();
+
+        // maintain the client for sending and receiving
+        setStompClient(stompClient);
+    };
+
     const saveMovie = async (event) => {
         event.preventDefault();
         if(event.key !== "Enter") {
@@ -80,6 +109,8 @@ const AddMovie = ( props ) => {
             //CreateMovie(newMovie);
             try {
                 const response = await CreateMovie(newMovie);
+                // eslint-disable-next-line react/prop-types
+                sendNotification();
                 /*const newMessage = {
                     message: `A new Movie has been released. Check out ${movieDetails.title}`
                 };
@@ -95,6 +126,7 @@ const AddMovie = ( props ) => {
     }
 
     return (
+        <div>
         <form className={styles.addMovieForm} onSubmit={saveMovie}>
             <input className={styles.formfield} type="text"
                    placeholder="Movie title"
@@ -148,6 +180,9 @@ const AddMovie = ( props ) => {
             >Add Movie</button>
 
         </form>
+            {/* eslint-disable-next-line react/prop-types */}
+           {/* <SendMessagePlaceholder username={props.username} onMessageSend={props.sendMessage} />*/}
+        </div>
     )
 }
 

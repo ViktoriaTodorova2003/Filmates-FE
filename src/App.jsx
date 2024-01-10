@@ -18,6 +18,9 @@ import MyProfile from "./pages/MyProfile.jsx";
 import ViewUsers from "./pages/ViewUsers.jsx";
 import Popular from "./pages/Popular.jsx";
 import NotificationPage from "./pages/NotificationPage.jsx";
+import {Client} from "@stomp/stompjs";
+import {v4 as uuidv4} from "uuid";
+
 
 /*
 import { Client } from '@stomp/stompjs';
@@ -30,58 +33,14 @@ import SendMessagePlaceholder from './components/SendMessagePlaceholder';*/
 function App() {
 
     const [claims, setClaims] = useState(TokenManager.getClaims());
-    //const [role, setRole] = useState(null);
+    const [username, setUsername] = useState();
 
-
-    /*const setupStompClient = (username) => {
-        // stomp client over websockets
-        const stompClient = new Client({
-            brokerURL: 'ws://localhost:8080/ws',
-            reconnectDelay: 5000,
-            heartbeatIncoming: 4000,
-            heartbeatOutgoing: 4000
-        });
-
-        stompClient.onConnect = () => {
-            // subscribe to the backend public topic
-            stompClient.subscribe('/topic/publicmessages', (data) => {
-                console.log(data);
-                onMessageReceived(data);
-            });
-
-            // subscribe to the backend "private" topic
-            stompClient.subscribe(`/user/${username}/queue/inboxmessages`, (data) => {
-                onMessageReceived(data);
-            });
-        };
-
-        // initiate client
-        stompClient.activate();
-
-        // maintain the client for sending and receiving
-        setStompClient(stompClient);
-    };
-
-    // send the data using Stomp
-    const sendNotification = (newMessage) => {
-        const payload = { 'id': uuidv4(), 'to': newMessage.to, 'text': newMessage.text };
-        if (payload.to) {
-            stompClient.publish({ 'destination': `/user/${payload.to}/queue/inboxmessages`, body: JSON.stringify(payload) });
-        } else {
-            stompClient.publish({ 'destination': '/topic/publicmessages', body: JSON.stringify(payload) });
-        }
-    };
-
-    // display the received data
-    const onMessageReceived = (data) => {
-        const message = JSON.parse(data.body);
-        setMessagesReceived(messagesReceived => [...messagesReceived, message]);
-    };*/
 
     const handleLogin = async (username, password) => {
         try {
             const claims = await AuthAPI.login(username, password);
             setClaims(claims);
+            setUsername(username)
             //setUsername(username);
             //await setupStompClient(username);
             window.location = "/helloworld";
@@ -117,8 +76,8 @@ function App() {
                     <Route path="/" element={<Login onLogin={handleLogin}/>} />
                     <Route path="/helloworld" element={<HelloWorld/>} />
                     <Route path="/allmovies" element={<SuggestionsAndSearch />} />
-                    <Route path="/addmovie" element={<AddMovieForm />} />
-                    <Route path="/notificationpage" element={<NotificationPage />} />
+                    <Route path="/addmovie" element={<AddMovieForm username={username}/>} />
+                    <Route path="/notificationpage" element={<NotificationPage username="test"/>} />
                     <Route path="/myprofile" element={<MyProfile />} />
                     <Route path="/viewusers" element={<ViewUsers />} />
                     <Route path="/popular" element={<Popular />} />
