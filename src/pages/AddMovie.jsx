@@ -1,71 +1,24 @@
 import styles from "../components/css/AddMovie.module.css";
 import PropTypes from "prop-types";
-import {useEffect, useState} from 'react';
-import {CreateMovie} from "../ApiConnections/CreateMovieApi.jsx";
-import {Client} from "@stomp/stompjs";
+import { useEffect, useState } from 'react';
+import { CreateMovie } from "../ApiConnections/CreateMovieApi.jsx";
+import { Client } from "@stomp/stompjs";
 import { v4 as uuidv4 } from 'uuid';
-//import SendMessagePlaceholder from "../components/SendMessagePlaceholder.jsx";
 
 let allActors = [];
 let allHashtags = [];
 
-const AddMovie = ( props ) => {
-    const [stompClient, setStompClient] = useState();
-
+const AddMovie = (props) => {
+    const [stompClient, setStompClient] = useState(null);
     const [movieDetails, setMovieDetails] = useState({
         title: '',
         genre: '',
         actors: [],
         hashtags: []
     });
-    const[notificationText, setNotificationText] = useState('')
 
-    const handleTitleChange = (event) => {
-        //setMovieDetails({title: event.target.value});
-        const newTitle = event.target.value;
-        setMovieDetails({ ...movieDetails, title: event.target.value });
-        setNotificationText(`New movie has been released: ${newTitle}`);
-    }
-
-    const handleGenreChange = (event) => {
-        //setMovieDetails({title: event.target.value});
-        setMovieDetails({ ...movieDetails, genre: event.target.value });
-    }
-
-    const handleActorSubmit = (event) => {
-        //let newActors = props.actors;
-        //let a = null;
-        if (event.key === 'Enter') {
-            event.preventDefault();
-            let newActors = props.actors;
-            allActors.push(event.target.value);
-            let element = document.getElementById("actorName");
-            props.setActors([...newActors, element.value]);
-            setMovieDetails({ ...movieDetails, actors: allActors });
-            //props.setActors([...props.actors, element.value]);
-            element.value = "";
-
-        }
-    }
-
-    const handleHashtagSubmit = (event) => {
-        //let newHashtags = props.hashtags;
-        if(event.key === "Enter") {
-            event.preventDefault();
-            let newHashtags = props.hashtags;
-            allHashtags.push(event.target.value);
-            let element = document.getElementById("hashtag");
-            props.setHashtags([...newHashtags, element.value]);
-            setMovieDetails({ ...movieDetails, hashtags: allHashtags });
-            //props.setHashtags([...props.hashtags, element.value]);
-            element.value = "";
-
-        }
-    }
-
-    const sendNotification = () => {
-        if (!stompClient) {
-            // Initialize Stomp client only if not already initialized
+    useEffect(() => {
+        const setupStompClient = () => {
             const client = new Client({
                 brokerURL: 'ws://localhost:8080/ws',
                 reconnectDelay: 5000,
@@ -79,25 +32,70 @@ const AddMovie = ( props ) => {
 
             client.activate();
             setStompClient(client);
-        }
+        };
 
-        // Send notification
-        const payload = { 'id': uuidv4(), 'from': "Announcement!", 'text': `A new movie has been released! Check out ${movieDetails.title}` };
-        stompClient.publish({ 'destination': '/topic/publicmessages', body: JSON.stringify(payload) });
+        setupStompClient();
+
+        return () => {
+            if (stompClient) {
+                stompClient.deactivate();
+            }
+        };
+    }, []); // Empty dependency array ensures that this effect runs only once on component mount
+
+    const handleTitleChange = (event) => {
+        setMovieDetails({ ...movieDetails, title: event.target.value });
+    };
+
+    const handleGenreChange = (event) => {
+        setMovieDetails({ ...movieDetails, genre: event.target.value });
+    }
+
+    const handleActorSubmit = (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            let newActors = props.actors;
+            allActors.push(event.target.value);
+            let element = document.getElementById("actorName");
+            props.setActors([...newActors, element.value]);
+            setMovieDetails({ ...movieDetails, actors: allActors });
+            element.value = "";
+        }
+    }
+
+    const handleHashtagSubmit = (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            let newHashtags = props.hashtags;
+            allHashtags.push(event.target.value);
+            let element = document.getElementById("hashtag");
+            props.setHashtags([...newHashtags, element.value]);
+            setMovieDetails({ ...movieDetails, hashtags: allHashtags });
+            element.value = "";
+        }
+    }
+
+    const sendNotification = () => {
+        if (stompClient) {
+            const payload = { 'id': uuidv4(), 'from': "Announcement!", 'text': `A new movie has been released! Check out ${movieDetails.title}` };
+            stompClient.publish({ 'destination': '/topic/publicmessages', body: JSON.stringify(payload) });
+        } else {
+            console.error('Stomp client is not available.');
+        }
     };
 
     const saveMovie = async (event) => {
         event.preventDefault();
-        if(event.key !== "Enter") {
+        if (event.key !== "Enter") {
             let actr = [];
             movieDetails.actors.forEach((movieName) => {
-                actr.push({name: movieName})
-            })
+                actr.push({ name: movieName })
+            });
 
             let hshtgs = [];
             movieDetails.hashtags.forEach((movieName) => {
-                hshtgs.push({name: movieName})
-            })
+                hshtgs.push({ name: movieName })
+            });
 
             let newMovie = {
                 title: movieDetails.title,
@@ -105,35 +103,16 @@ const AddMovie = ( props ) => {
                 actors: actr,
                 hashtags: hshtgs
             };
-            console.log('movie: ' + JSON.stringify(newMovie));
 
-            //CreateMovie(newMovie);
             try {
-                const response = await CreateMovie(newMovie);
-                // eslint-disable-next-line react/prop-types
-                sendNotification();
-                /*const newMessage = {
-                    message: `A new Movie has been released. Check out ${movieDetails.title}`
-                };
-                // eslint-disable-next-line react/prop-types
-                props.sendNotification(newMessage);*/
-                // Handle successful response if needed
-                console.log('Movie created:', response.data);
+                await CreateMovie(newMovie);
+                await sendNotification();
+
             } catch (error) {
-                // Handle error
                 console.error('Error creating movie:', error.message);
             }
         }
     }
-
-    /*useEffect(() => {
-        return () => {
-            if (stompClient) {
-                stompClient.deactivate();
-            }
-        };
-    }, [stompClient]);*/
-
 
     return (
         <div>
