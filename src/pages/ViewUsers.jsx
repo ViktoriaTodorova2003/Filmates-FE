@@ -2,6 +2,13 @@ import {useEffect, useState} from "react";
 import {GetAllUsers} from "../ApiConnections/AllUsersApi.jsx";
 import styles from "./css/viewusers.module.css";
 import {DeleteUserApi} from "../ApiConnections/DeleteUserApi.jsx";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
+
+// toast-configuration method,
+// it is compulsory method.
+
 
 const ViewUsers = () => {
     const allUsers = {
@@ -19,6 +26,7 @@ const ViewUsers = () => {
     const handleUserDelete = async (userId) => {
         console.log("Deletion start")
         await DeleteUserApi(userId);
+        toast.success('User deleted successfully!');
         console.log("Deletion went through")
        /* DeleteUserApi(userId)
             .then(() => {
@@ -49,6 +57,7 @@ const ViewUsers = () => {
 
                 </div>
             ))}
+            <ToastContainer />
         </div>
     );
 }

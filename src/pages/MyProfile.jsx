@@ -2,6 +2,8 @@ import styles from "./css/myprofile.module.css";
 import {useEffect, useState} from "react";
 import {getUserApi} from "../ApiConnections/GetUserApi.jsx";
 import {editUser} from "../ApiConnections/EditUserApi.jsx";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const MyProfile = () => {
 
@@ -23,6 +25,7 @@ const MyProfile = () => {
         console.log("new user name is: ", name);
         //setName(event.target.value);
         editUser(name).then(r => r.data);
+        toast.success('Name has been changed successfully!');
         console.log("finish");
     }
 
@@ -49,6 +52,7 @@ const MyProfile = () => {
                        value={password}></input>
             </div>
             <button id={styles.editButton} onClick={handleChanges}>Save changes</button>
+            <ToastContainer />
         </div>
     )
 }

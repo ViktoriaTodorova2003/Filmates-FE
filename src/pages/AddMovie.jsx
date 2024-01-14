@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { CreateMovie } from "../ApiConnections/CreateMovieApi.jsx";
 import { Client } from "@stomp/stompjs";
 import { v4 as uuidv4 } from 'uuid';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 let allActors = [];
 let allHashtags = [];
@@ -107,7 +109,7 @@ const AddMovie = (props) => {
             try {
                 await CreateMovie(newMovie);
                 await sendNotification();
-
+                toast.success('Movie added successfully!');
             } catch (error) {
                 console.error('Error creating movie:', error.message);
             }
@@ -169,6 +171,7 @@ const AddMovie = (props) => {
             >Add Movie</button>
 
         </form>
+            <ToastContainer />
             {/* eslint-disable-next-line react/prop-types */}
            {/* <SendMessagePlaceholder username={props.username} onMessageSend={props.sendMessage} />*/}
         </div>
