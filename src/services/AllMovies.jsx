@@ -25,10 +25,10 @@ const SearchMoviesResult = () => {
         <div>
             {
                 movies["allMovieResponses"].map((movie) => (
-                <div key={movie.id}>
+                <ul key={movie.id}>
                     {/*<p className={styles.movies}>{movie.title} (genre: {movie.genre}; actors: {movie.actors.join(', ')})</p>*/}
-                    <p className={styles.movies}>{movie.title} (genre: {movie.genre}; actors: {movie.actors.map((actor) => actor.name).join(', ')})</p>
-                </div>
+                    <li className={styles.movies}>{movie.title} (genre: {movie.genre}; actors: {movie.actors.map((actor) => actor.name).join(', ')})</li>
+                </ul>
             ))}
         </div>
     );

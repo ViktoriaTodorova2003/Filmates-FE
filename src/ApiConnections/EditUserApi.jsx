@@ -1,7 +1,7 @@
 import axios from "axios";
 import TokenManager from "./TokenManager.jsx";
 
-const baseURL = "http://localhost:8080/user";
+const baseURL = "http://localhost:8090/user";
 
 export async function editUser(name) {
     const userId = TokenManager.getUserId();

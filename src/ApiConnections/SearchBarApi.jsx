@@ -1,7 +1,7 @@
 import axios from "axios";
 import TokenManager from "./TokenManager.jsx";
 
-const baseURL = "http://localhost:8080/movie";
+const baseURL = "http://localhost:8090/movie";
 
 export async function getAllMovies({searchInput}){
     //const fullURL = baseURL + "/search?input=" +searchInput;

@@ -1,7 +1,7 @@
 import axios from "axios";
 import TokenManager from "./TokenManager.jsx";
 
-const baseURL = "http://localhost:8080/user";
+const baseURL = "http://localhost:8090/user";
 
 export const GetAllUsers = () => {
     return axios.get(baseURL, {headers: { Authorization: `Bearer ${TokenManager.getAccessToken()}` }})
